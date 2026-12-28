@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "id": "synthetic-third-party-outage",
+  "title": "Ambiguous Failure at a Fictional Service Provider",
+  "summary": "A fictional third-party scheduling provider becomes intermittent. The organization must determine whether the event is an outage or a security incident, protect dependent workflows, coordinate a provider escalation, and communicate transparently with affected users.",
+  "severity": "high",
+  "estimated_duration_minutes": 50,
+  "scope": "A fictional scheduling provider, two dependent business workflows, identity integration, and customer-support communications.",
+  "objectives": [
+    "Practice triage when provider information is delayed and cause is unknown.",
+    "Protect continuity without misclassifying a routine failure as a security incident.",
+    "Coordinate evidence and accountability across a fictional organizational boundary.",
+    "Define measurable conditions for recovery and status-page updates."
+  ],
+  "participants": [
+    "Incident coordinator",
+    "Service owner",
+    "Identity administrator",
+    "Vendor relationship lead",
+    "Business continuity lead",
+    "Customer support lead",
+    "Communications representative"
+  ],
+  "facilitator_preparation": [
+    "Prepare a two-column chart for confirmed facts and assumptions.",
+    "Review fictional provider escalation contacts and response targets.",
+    "Identify which manual workflow may safely replace scheduling for a limited period.",
+    "Do not imply that an availability loss alone proves compromise."
+  ],
+  "initial_conditions": "At 13:05, the fictional scheduling service begins returning intermittent failures to 35 percent of requests. The provider's public status page is green. Internal synthetic telemetry shows no change to the organization's identity or network controls. Users report duplicate calendar notifications and missed appointments.",
+  "timeline": [
+    {
+      "minute": 0,
+      "inject": "Failures have persisted for 12 minutes. Support tickets are increasing, and the provider has acknowledged a generic investigation with no cause or recovery estimate.",
+      "expected_discussion": "Participants should establish severity based on user impact, assign an incident lead, start a fact-versus-assumption log, and identify safe continuity options.",
+      "evidence": [
+        "Synthetic error rate: 35 percent from 13:05 onward.",
+        "Provider acknowledgement time: 13:12.",
+        "Internal identity health checks remain within the fictional baseline."
+      ]
+    },
+    {
+      "minute": 15,
+      "inject": "The provider states that a regional configuration change preceded the errors. A notification also mentions an upcoming credential rotation, but the provider has not linked the rotation to the outage.",
+      "expected_discussion": "Teams should determine what facts warrant security inquiry, preserve relevant evidence, avoid unnecessary credential churn, and set an escalation checkpoint.",
+      "evidence": [
+        "Provider note: regional configuration change at 12:58.",
+        "Provider note: planned credential rotation is scheduled for 15:00.",
+        "No identity anomaly appears in the fictional local logs."
+      ]
+    },
+    {
+      "minute": 30,
+      "inject": "A manual scheduling process is available, but it is slower and cannot generate automated reminders. The provider reports partial recovery in one region and asks the organization to retry failed requests.",
+      "expected_discussion": "Discuss duplicate-processing risk, retry limits, transition triggers, user impact, and how to validate that partial recovery is stable before closing the incident.",
+      "evidence": [
+        "The synthetic manual process can support 60 appointments per hour.",
+        "Normal automated demand peaks at 110 appointments per hour.",
+        "Some queued requests may have succeeded before the client displayed an error."
+      ]
+    },
+    {
+      "minute": 42,
+      "inject": "The provider identifies a bad regional configuration and asks customers to enable normal automation. Ten minutes remain before a contractual executive update is due.",
+      "expected_discussion": "Participants should define recovery validation, communicate confirmed impact and uncertainty, handle queued items, and avoid closing solely because a provider cause has been supplied.",
+      "evidence": [
+        "Error rate is below 1 percent for the last eight minutes.",
+        "The fictional retry queue contains 187 requests.",
+        "The provider says the change has been rolled back."
+      ]
+    }
+  ],
+  "decision_points": [
+    {
+      "title": "Continuity mode",
+      "prompt": "When should the organization move to manual scheduling, and what data-integrity controls must accompany that move?",
+      "choices": [
+        "Activate manual scheduling at a defined failure threshold.",
+        "Continue automated retries with strict deduplication safeguards.",
+        "Use a mixed model with manual queue ownership and limited retries."
+      ],
+      "facilitator_notes": "Ask how the team protects against missed and duplicate appointments, who owns reconciliation, and what triggers return to normal service."
+    },
+    {
+      "title": "Provider escalation and recovery declaration",
+      "prompt": "What provider evidence is required to treat recovery as stable, and what can be communicated before that evidence exists?",
+      "choices": [
+        "Use provider status plus local synthetic thresholds for a timed recovery validation window.",
+        "Require an internal root-cause review before restoring automation.",
+        "Restore immediately based on the provider's rollback and reconcile afterward."
+      ],
+      "facilitator_notes": "Encourage independent local evidence, a clear observation window, and explicit criteria for closing the major incident."
+    }
+  ],
+  "success_criteria": [
+    "The team separates availability facts from unverified security assumptions.",
+    "Manual and automated workflows have documented duplicate controls.",
+    "Provider dependencies, escalation owners, and update times are explicit.",
+    "Recovery is declared only after defined local evidence and a reconciliation owner exist."
+  ],
+  "references": [
+    "Fictional provider contact and escalation matrix.",
+    "Synthetic scheduling continuity procedure."
+  ]
+}

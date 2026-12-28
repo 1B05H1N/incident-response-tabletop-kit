@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "id": "fictional-short-name",
+  "title": "Fictional Scenario Title",
+  "summary": "One concise paragraph describing the synthetic exercise.",
+  "severity": "moderate",
+  "estimated_duration_minutes": 60,
+  "scope": "Name the fictional services, teams, and boundaries included.",
+  "objectives": [
+    "Practice one measurable response objective."
+  ],
+  "participants": [
+    "Incident coordinator",
+    "Relevant operational role"
+  ],
+  "facilitator_preparation": [
+    "Review the fictional assumptions and all injects before the session."
+  ],
+  "initial_conditions": "Describe only the fictional starting state.",
+  "timeline": [
+    {
+      "minute": 0,
+      "inject": "Describe the first synthetic event.",
+      "expected_discussion": "Describe the behaviors the facilitator should listen for.",
+      "evidence": [
+        "A clearly labeled fictional artifact or observation."
+      ]
+    }
+  ],
+  "decision_points": [
+    {
+      "title": "Initial response decision",
+      "prompt": "What choice must the fictional team make?",
+      "choices": [
+        "Option one",
+        "Option two"
+      ],
+      "facilitator_notes": "Explain what discussion to encourage without prescribing a single correct answer."
+    }
+  ],
+  "success_criteria": [
+    "Participants name an accountable owner and a reassessment time."
+  ],
+  "references": [
+    "Internal fictional procedure or exercise material."
+  ]
+}

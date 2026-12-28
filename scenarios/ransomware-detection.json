@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "id": "synthetic-ransomware-detection",
+  "title": "Ransomware Signal in a Fictional File Service",
+  "summary": "A fictional organization observes a burst of file renames in a shared planning service. Participants must coordinate isolation, scope assessment, continuity options, and communications while incomplete monitoring data creates uncertainty.",
+  "severity": "high",
+  "estimated_duration_minutes": 75,
+  "scope": "A fictional shared planning service, endpoint administration, synthetic identity logs, backups, and business continuity coordination.",
+  "objectives": [
+    "Practice declaring and leading a disruptive security incident.",
+    "Balance rapid containment with preservation of enough evidence to validate scope.",
+    "Identify recovery assumptions and evaluate backup trust.",
+    "Coordinate a business-continuity update without overclaiming the cause."
+  ],
+  "participants": [
+    "Incident commander",
+    "Endpoint response lead",
+    "File service owner",
+    "Identity administrator",
+    "Backup and recovery lead",
+    "Business continuity lead",
+    "Communications representative"
+  ],
+  "facilitator_preparation": [
+    "Prepare the synthetic endpoint and file-service timeline in advance.",
+    "Assign a recorder for decisions and severity rationale.",
+    "Remind participants that no destructive command is to be run.",
+    "Review which business processes depend on the fictional service."
+  ],
+  "initial_conditions": "During a quarterly planning period, a synthetic alert reports that an administrative workstation renamed 2,400 files in a shared service within seven minutes. Several files now have an unusual suffix. User calls report that shared folders are unavailable. No ransom note has been observed.",
+  "timeline": [
+    {
+      "minute": 0,
+      "inject": "The file service reports high write volume from one administrative workstation. The workstation's synthetic endpoint health status changed to limited five minutes earlier.",
+      "expected_discussion": "Establish command, request isolation of the suspected path, identify blast-radius questions, and avoid assuming that the unusual suffix proves a specific malware family.",
+      "evidence": [
+        "Fictional alert: 2,400 rename operations from 10:04 to 10:11.",
+        "Synthetic endpoint status: limited since 09:59.",
+        "Fictional help-desk summary: eight callers cannot open shared files."
+      ]
+    },
+    {
+      "minute": 18,
+      "inject": "The workstation is network-isolated by the endpoint team. A review finds its account opened an interactive session after an unusual password reset. The file service owner says the reset was approved for a contractor ending their assignment today.",
+      "expected_discussion": "Discuss preserving the endpoint, validating the reset workflow, disabling or restricting the associated identity, and distinguishing a potentially compromised credential from malicious endpoint activity.",
+      "evidence": [
+        "Synthetic reset ticket contains a generic contractor role and no requester detail.",
+        "Identity log shows a successful login from an unfamiliar device.",
+        "The isolated endpoint remains unavailable to users."
+      ]
+    },
+    {
+      "minute": 35,
+      "inject": "Backups completed six hours ago, but the backup lead cannot yet prove that the restore point excludes encrypted files. A test restore to an isolated environment is estimated at 40 minutes.",
+      "expected_discussion": "Participants should separate backup availability from recoverability, establish an isolated restore owner, define recovery priority, and reassess service-continuity options.",
+      "evidence": [
+        "Synthetic backup catalog lists the last snapshot at 04:00.",
+        "A weekly older snapshot is available and scanable.",
+        "No test-restore result exists yet."
+      ]
+    },
+    {
+      "minute": 55,
+      "inject": "The communications lead reports requests for an all-hands notice. Meanwhile, endpoint telemetry shows two additional devices made a small number of file-write attempts before being blocked.",
+      "expected_discussion": "Reassess scope and severity, identify containment gaps, decide how to describe confirmed impact, and establish the next technical and stakeholder checkpoints.",
+      "evidence": [
+        "Two synthetic endpoints attempted fewer than 20 writes each.",
+        "A write-policy block stopped the attempts.",
+        "No additional service impact has yet been reported."
+      ]
+    }
+  ],
+  "decision_points": [
+    {
+      "title": "Identity and endpoint containment",
+      "prompt": "Which identity and device actions should happen immediately, and what approval or rollback information is required?",
+      "choices": [
+        "Disable the affected identity, isolate the workstation, and preserve its artifacts.",
+        "Temporarily restrict the reset identity class and isolate all endpoints showing write attempts.",
+        "Monitor more closely before taking additional action."
+      ],
+      "facilitator_notes": "Ask participants to define who has authority and what failure mode each delay could create. Do not require participants to invent live technical commands."
+    },
+    {
+      "title": "Restore strategy",
+      "prompt": "What evidence is needed before selecting a restore point and reopening the fictional service?",
+      "choices": [
+        "Restore from the recent snapshot after isolated validation and integrity checks.",
+        "Use the older snapshot with known-good synthetic validation and accept more data loss.",
+        "Keep the service offline until the full investigation is complete."
+      ],
+      "facilitator_notes": "Focus on validation, acceptance of business impact, rollback criteria, and ownership. A restore choice should include a documented reassessment point."
+    }
+  ],
+  "success_criteria": [
+    "Command, endpoint, identity, recovery, and communications roles are explicit.",
+    "The team isolates suspected systems without invoking destructive actions.",
+    "Restore-point trust is treated as a hypothesis until validated.",
+    "The team issues a fact-based continuity update and schedules the next reassessment."
+  ],
+  "references": [
+    "Synthetic endpoint isolation checklist.",
+    "Fictional file-service recovery runbook."
+  ]
+}
